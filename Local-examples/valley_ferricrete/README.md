@@ -9,7 +9,7 @@ re-precipitates **only where that flow converges and discharges** — the valley
 footslopes and seepage faces — so the crust tracks the drainage network instead of
 blanketing the plain, and the un-precipitated iron is exported down the rivers.
 
-Build the mesh, then run (about four minutes on 4–8 CPUs for 15 Myr):
+Build the mesh, then run (about three minutes on 4 CPUs for 15 Myr):
 
 ```bash
 python build_inputs.py
@@ -17,6 +17,14 @@ mpirun -np 8 gospl -i input.yml -v
 ```
 
 Output goes to `sim_valley_ferricrete/`.
+
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input.yml` | 32,761 | 750 | 3.0 min | 0.20 s |
+
 
 ## Two styles of ferricrete
 

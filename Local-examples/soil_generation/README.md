@@ -29,7 +29,7 @@ The numbers below are read from the 250 m grids of `results/` (written by
   4 to 43 m at 100 kyr; the lowest point of the landscape rises from 273 to
   287 m.
 - **Soil along a river**: `view_Results.ipynb` extracts the river network and
-  long profile of one basin (basin 1179, picked at x = 420 km,
+  long profile of one basin (basin 1177, picked at x = 420 km,
   y = 4,600 km), and `make_ex_soil.py` plots the soil thickness along its main
   stem and against elevation over the basin.
 
@@ -90,7 +90,7 @@ Then open `view_Results.ipynb`. It rasterises the 11 output steps onto a
 deposition, soil thickness `soilH`, flexure, discharge, basins and chi), then
 plots the elevation, the cumulative erosion and deposition and the soil
 thickness at steps 2, 5, 7 and 10 (20, 50, 70 and 100 kyr), the drainage
-basins at 100 kyr, and the network and long profile of basin 1179.
+basins at 100 kyr, and the network and long profile of basin 1177.
 
 A single step can also be rasterised from a terminal:
 
@@ -100,9 +100,17 @@ gospl-grid --h5dir sim_river_soil/h5 --mesh data/gospl_mesh.npz:v:c --step 10 --
 
 `make_ex_soil.py` draws the figure of the goSPL model-description paper
 (`fig_ex_soil.pdf` and `.png`) from `sim_river_soil` at step 10: erosion and
-deposition, soil thickness, the basins with the network of basin 1179, its
+deposition, soil thickness, the basins with the network of basin 1177, its
 long profile with the soil thickness along the main stem, and the soil
 thickness against elevation over the basin.
+
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-river-soil.yml` | 228,573 | 20 | 1.1 min | 2.37 s |
+
 
 ## Building your own experiment
 

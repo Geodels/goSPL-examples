@@ -111,7 +111,7 @@ geochemistry to send the dissolved carbonate to the ocean with the rivers.
 
 ```bash
 python scripts/make_inputs.py   # island mesh, sea-level curve and the eight input files
-./run_all.sh                    # the eight runs (4 MPI ranks each, 3-7 min per run)
+./run_all.sh                    # the eight runs (4 MPI ranks each, about 2.5 min per run)
 ```
 
 Then open `view_Results.ipynb`: the island through time, maps of the wave
@@ -121,6 +121,21 @@ south-north coloured by lithology (reef pink), and the karst run
 `scripts/atoll.py`. A 3-D view of the stratigraphy in ParaView:
 `gospl-strata-volume --h5dir sim_east/h5 --outdir sim_east/strata --field
 lithologies --tout 2.e4` (see the `mixed_carbonate_clastic` README).
+
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-east.yml` | 23,064 | 600 | 2.4 min | 0.21 s |
+| `input-erosion.yml` | 23,064 | 600 | 2.7 min | 0.23 s |
+| `input-karst.yml` | 23,064 | 600 | 2.4 min | 0.21 s |
+| `input-nowaves.yml` | 23,064 | 600 | 2.5 min | 0.21 s |
+| `input-refraction.yml` | 23,064 | 600 | 2.4 min | 0.22 s |
+| `input-ring.yml` | 23,064 | 600 | 2.7 min | 0.23 s |
+| `input-sealevel.yml` | 23,064 | 600 | 2.3 min | 0.20 s |
+| `input-season.yml` | 23,064 | 600 | 2.4 min | 0.21 s |
+
 
 ## Building your own experiment
 

@@ -16,12 +16,12 @@ v2026.7.14): it needs goSPL `dev`.
 ## What it shows
 
 - **Without `channelQ` the channels steepen as the mesh is refined**: the
-  steady channel steepness `k_s = S A^(1/2)` is 30.5, 40.3 and 65.1 m at 200,
+  steady channel steepness `k_s = S A^(1/2)` is 30.5, 40.7 and 65.7 m at 200,
   100 and 50 m spacing, against the theoretical `U/K = 25` m.
 - **With `channelQ` it stays at U/K at every resolution**: 25.1, 25.2 and
   25.4 m. The diffusion now shapes only the hillslopes, and the channel slopes
   follow the fluvial law.
-- **The relief follows**: the final mean elevation is 77, 120 and 203 m
+- **The relief follows**: the final mean elevation is 77, 121 and 203 m
   without `channelQ`, 70, 87 and 116 m with it. With `channelQ` it still grows
   a little with resolution, as finer meshes resolve smaller and steeper
   headwaters (the paper reports 70 to 96 m without any diffusion).
@@ -92,10 +92,9 @@ python make_mesh.py      # meshes data/mesh200.npz, mesh100.npz, mesh50.npz and 
 ```
 
 `run_all.sh` runs the 200 m pair on 2 MPI ranks each and the 100 m pair on 5
-side by side, then the 50 m pair on 8 each (adjust `-np` to your machine). The
-six runs take about 15 minutes on 16 cores, most of it the two 50 m runs; the
-logs (`log_<run>.txt`) give the run times, from about 17 s (200 m) to about
-9 min (50 m).
+side by side, then the 50 m pair on 8 each (adjust `-np` to your machine). On 4
+MPI ranks each run takes from about 10 s (200 m) to about 1 min (50 m), see the
+table below.
 
 Then open `view_Results.ipynb`: the channel steepness at steady state for the
 six runs (the median of `S A^(1/2)` over the cells draining more than 1 km²,
@@ -103,6 +102,19 @@ with `S` the steepest downhill slope along the mesh edges), the mean
 elevation of the block through time, and the final elevation of the two 50 m
 runs with the channel cells (`FA >= channelQ`) outlined. The measuring
 functions are in `scripts/channels.py`.
+
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-100.yml` | 40,401 | 600 | 0.4 min | 0.02 s |
+| `input-100_chan.yml` | 40,401 | 600 | 0.4 min | 0.02 s |
+| `input-200.yml` | 10,201 | 600 | 0.2 min | 0.01 s |
+| `input-200_chan.yml` | 10,201 | 600 | 0.2 min | 0.01 s |
+| `input-50.yml` | 160,801 | 600 | 0.9 min | 0.07 s |
+| `input-50_chan.yml` | 160,801 | 600 | 0.9 min | 0.06 s |
+
 
 ## Building your own experiment
 

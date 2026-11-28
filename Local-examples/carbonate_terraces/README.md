@@ -114,6 +114,22 @@ Then open `view_Results.ipynb`: sea-level forcing, profiles through time,
 stratigraphic sections coloured by lithology (reef in pink), and the
 comparisons between runs. The plotting functions are in `scripts/terraces.py`.
 
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-erosion10.yml` | 2,308 | 800 | 0.8 min | 0.04 s |
+| `input-res050.yml` | 8,935 | 800 | 1.6 min | 0.09 s |
+| `input-res100.yml` | 2,308 | 800 | 0.8 min | 0.04 s |
+| `input-res200.yml` | 676 | 800 | 0.5 min | 0.03 s |
+| `input-stationary.yml` | 2,308 | 800 | 0.8 min | 0.04 s |
+| `input-sub_erosion10.yml` | 2,308 | 800 | 0.8 min | 0.04 s |
+| `input-sub_reefonly.yml` | 2,308 | 800 | 0.7 min | 0.04 s |
+| `input-sub_waves.yml` | 2,308 | 800 | 0.7 min | 0.04 s |
+| `input-subsidence.yml` | 2,308 | 800 | 0.8 min | 0.04 s |
+
+
 ## Building your own experiment
 
 - *Another coast*: change `SLOPE`, `ZTOP`, `LX` or the uplift `RATE` in

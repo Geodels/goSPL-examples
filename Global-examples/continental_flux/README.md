@@ -145,6 +145,14 @@ the `results/surface*.nc` grid of each step). Basin numbers are per-step
 labels: follow a river through time by the location of its mouth, not by its
 number.
 
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-cont.yml` | 473,582 | 20 | 1.5 min | 3.69 s |
+
+
 ## Building your own experiment
 
 - *Another time slice*: replace `data/250.nc` by your own grid with the same

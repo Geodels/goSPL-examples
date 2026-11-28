@@ -113,6 +113,15 @@ cross-escarpment profiles with the track of the scarp face at 500 m, and the
 flexural deflection) from the existing outputs, and prints the retreat of the
 scarp face from 0 to 50 Myr. It does not run the model.
 
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-escarpment-oro.yml` | 104,449 | 500 | 1.4 min | 0.14 s |
+| `input-escarpment.yml` | 104,449 | 500 | 0.9 min | 0.08 s |
+
+
 ## Building your own experiment
 
 - *A faster or slower retreat*: the erodibility `K` and the exponent `m` of

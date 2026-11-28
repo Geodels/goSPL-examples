@@ -130,6 +130,14 @@ mouths) from `results/surface10.nc` and `flowsed/{flow,sed}10.csv`, and
 saves it as `fig_ex_global.pdf` and `fig_ex_global.png` (the figure of the
 goSPL model-description paper).
 
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-mardep.yml` | 370,830 | 20 | 1.5 min | 3.48 s |
+
+
 ## Building your own experiment
 
 - *Another resolution*: change `widthCell` in the notebook. Finer meshes

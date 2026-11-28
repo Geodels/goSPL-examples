@@ -26,7 +26,7 @@ this example with the goSPL `dev` branch.
 - **Global maps of the result**: elevation at 500 kyr and 1 Myr with the
   coastlines of both steps (the coast moves with the plates), cumulative
   erosion and deposition after 1 Myr, and the water and sediment discharge
-  at the river mouths. `view_Results.ipynb` finds 4231, 3987 and 4522 basin
+  at the river mouths. `view_Results.ipynb` finds 4237, 3917 and 4502 basin
   outlets at 100 kyr, 500 kyr and 1 Myr (output steps 1, 5 and 10).
 
 ## The set-up, block by block (`input-global_plates.yml`)
@@ -120,6 +120,14 @@ labels of each gridded step, not the same catchment from one step to the
 next: follow a river mouth through time by its location. From a terminal,
 `gospl-catchment -i index.csv -o flowsed` does the outlet extraction, where
 `index.csv` lists one `surface*.nc` per time.
+
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-global_plates.yml` | 658,605 | 20 | 1.2 min | 2.38 s |
+
 
 ## Building your own experiment
 

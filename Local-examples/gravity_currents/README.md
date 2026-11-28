@@ -115,7 +115,7 @@ The mesh and the sea-level curve are in `data/` (the same files as in
 `dual_lithology`), so there is nothing to build.
 
 ```bash
-./run_all.sh     # the three runs side by side, 4 MPI ranks each (about 2 min per run on a laptop)
+./run_all.sh     # the three runs side by side, 4 MPI ranks each (about 1 min per run on a laptop)
 # or one run:
 mpirun -np 4 gospl -i input-gravity.yml --summary summary_gravity.jsonl
 ```
@@ -133,6 +133,16 @@ y = 30, 55 and 80 km coloured by fine fraction and by depositional facies
 `gospl-section` command), and the same plots for the slope-failure run (dip
 sections through the scars at y = 5, 58 and 88 km). The plotting functions
 are in `scripts/gravity.py`.
+
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-failure.yml` | 52,805 | 50 | 0.8 min | 0.58 s |
+| `input-gravity.yml` | 52,805 | 50 | 0.8 min | 0.57 s |
+| `input-nogravity.yml` | 52,805 | 50 | 0.7 min | 0.49 s |
+
 
 ## Building your own experiment
 

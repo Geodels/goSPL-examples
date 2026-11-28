@@ -157,7 +157,7 @@ carbonate:
 
 ```bash
 python scripts/make_inputs.py   # rain map and the seven input files
-./run_all.sh                    # the seven runs (6 MPI ranks each, 3-5 min per run)
+./run_all.sh                    # the seven runs (6 MPI ranks each; 1-3 min per run on 4 ranks)
 ```
 
 Then open `view_Results.ipynb`: the forcing, maps (elevation, carbonate
@@ -165,6 +165,20 @@ thickness, carbonate share of the deposits), the production through time,
 sections across a delta and between the deltas coloured by lithology (river
 sand yellow, river mud grey, carbonate sand light blue, carbonate mud dark
 blue, reef pink) and the carbonate budgets.
+
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-clastic.yml` | 47,672 | 100 | 1.3 min | 0.53 s |
+| `input-gravity.yml` | 47,672 | 100 | 2.8 min | 1.14 s |
+| `input-mixed.yml` | 47,672 | 100 | 2.3 min | 0.96 s |
+| `input-nocontrol.yml` | 47,672 | 100 | 2.1 min | 0.86 s |
+| `input-sedrate.yml` | 47,672 | 100 | 2.1 min | 0.90 s |
+| `input-wavecontrol.yml` | 47,672 | 100 | 2.3 min | 0.98 s |
+| `input-waves.yml` | 47,672 | 100 | 2.5 min | 1.07 s |
+
 
 ## A 3-D view of the stratigraphy in ParaView
 

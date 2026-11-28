@@ -111,6 +111,14 @@ at steps 0 and 10 on a regular 250 m grid with
 it as `fig_ex_glacier.pdf` and `fig_ex_glacier.png` (the figure of the goSPL
 model-description paper).
 
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-glacier.yml` | 228,573 | 20 | 0.5 min | 0.82 s |
+
+
 ## Building your own experiment
 
 - *A changing climate*: comment out `hterm`, `hela` and `hice` and use

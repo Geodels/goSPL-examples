@@ -19,8 +19,19 @@ Build those first (their notebooks / `build_geochem_inputs.py`), then:
 
 ```bash
 python scripts/make_inputs.py   # data/carb_maps.npz (SST, pelagic productivity) and the input files
-./run_all.sh                    # the four runs (8 MPI ranks; 20-40 min each on a laptop)
+./run_all.sh                    # the four runs (8 MPI ranks each; see the run times below)
 ```
+
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input-carb.yml` | 473,582 | 20 | 4.2 min | 11.24 s |
+| `input-ccd_shallow.yml` | 473,582 | 20 | 4.2 min | 11.19 s |
+| `input-geochem.yml` | 473,582 | 20 | 7.2 min | 19.66 s |
+| `input-waves.yml` | 473,582 | 20 | 4.6 min | 12.35 s |
+
 
 ## The experiments
 

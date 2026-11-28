@@ -23,6 +23,14 @@ mpirun -np 8 gospl -i input.yml -v     # global runs want MPI
 
 Output goes to `silico_geochem/`.
 
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+set-up and outputs included:
+
+| Input | Nodes | Steps | Run time | Time per step |
+|---|---:|---:|---:|---:|
+| `input.yml` | 473,582 | 20 | 6.0 min | 15.94 s |
+
+
 ## What it illustrates
 
 - **Regional (climate-zoned) species.** Three provinces (from `build_geochem_inputs.py`,
