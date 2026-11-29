@@ -233,13 +233,13 @@ Mesh-building helpers shared across examples live in [`shared_scripts/umeshFcts.
 Every input run on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this
 branch (November 2026), one run at a time, set-up and outputs included. Each
 example's README gives the time of each of its inputs. All 63 inputs take about
-103 minutes.
+102 minutes.
 
 | Example | Inputs | Nodes | Per input | All inputs |
 |---|---:|---:|---:|---:|
-| [`carbonate_global`](Global-examples/carbonate_global) | 4 | 473,582 | 4.2 to 7.0 min | 20.0 min |
+| [`carbonate_global`](Global-examples/carbonate_global) | 4 | 473,582 | 4.2 to 6.7 min | 19.7 min |
 | [`continental_flux`](Global-examples/continental_flux) | 1 | 473,582 | 1.5 min | 1.5 min |
-| [`continental_geochem`](Global-examples/continental_geochem) | 1 | 473,582 | 5.0 min | 5.0 min |
+| [`continental_geochem`](Global-examples/continental_geochem) | 1 | 473,582 | 4.7 min | 4.7 min |
 | [`erodep_1My`](Global-examples/erodep_1My) | 1 | 370,830 | 1.5 min | 1.5 min |
 | [`gravity_currents_global`](Global-examples/gravity_currents_global) | 3 | 370,830 | 1.7 to 1.9 min | 5.5 min |
 | [`plate_mvt`](Global-examples/plate_mvt) | 1 | 658,605 | 1.2 min | 1.2 min |
@@ -251,11 +251,11 @@ example's README gives the time of each of its inputs. All 63 inputs take about
 | [`flow_direction`](Local-examples/flow_direction) | 3 | 288,467 | 0.8 to 1.5 min | 3.6 min |
 | [`glacial_erosion`](Local-examples/glacial_erosion) | 1 | 228,573 | 0.5 min | 0.5 min |
 | [`gravity_currents`](Local-examples/gravity_currents) | 3 | 52,805 | 0.7 to 0.8 min | 2.4 min |
-| [`groundwater_geochem`](Local-examples/groundwater_geochem) | 1 | 228,573 | 2.0 min | 2.0 min |
+| [`groundwater_geochem`](Local-examples/groundwater_geochem) | 1 | 228,573 | 1.6 min | 1.6 min |
 | [`hillslope_channels`](Local-examples/hillslope_channels) | 6 | 10,201 to 160,801 | 0.2 to 0.9 min | 3.0 min |
 | [`implicit_timestepping`](Local-examples/implicit_timestepping) | 4 | 290,007 | 0.3 to 0.6 min | 1.6 min |
 | [`mixed_carbonate_clastic`](Local-examples/mixed_carbonate_clastic) | 7 | 47,672 | 1.3 to 2.8 min | 15.5 min |
-| [`soil_generation`](Local-examples/soil_generation) | 1 | 228,573 | 1.0 min | 1.0 min |
+| [`soil_generation`](Local-examples/soil_generation) | 1 | 228,573 | 0.6 min | 0.6 min |
 | [`stratigraphic_record`](Local-examples/stratigraphic_record) | 3 | 47,672 | 0.5 to 0.7 min | 1.8 min |
 | [`valley_ferricrete`](Local-examples/valley_ferricrete) | 1 | 32,761 | 3.0 min | 3.0 min |
 

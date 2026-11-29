@@ -42,7 +42,7 @@ set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input.yml` | 228,573 | 20 | 2.0 min | 5.19 s |
+| `input.yml` | 228,573 | 20 | 1.6 min | 4.02 s |
 
 
 ## Inspect

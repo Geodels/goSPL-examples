@@ -64,6 +64,12 @@ The numbers below are read from the 250 m grids of `results/` (written by
     a step here); the tolerances are looser than the default of 1e-6.
   - `mode` is not set, so it is `lumped`: the soil layer holds both the soil
     produced by weathering and the deposited sediment.
+  - `creepSolver` is not set, so the soil creep uses goSPL's default since
+    November 2026, `picard`: backward Euler in sub-steps with the diffusivity
+    frozen in each, as many sub-steps as needed for each to move the surface
+    by at most a fifth of `decayDepth` (here 56 to 77 a step, within about
+    1 % of a tight reference; `creepSolver: 'ts'` selects the former adaptive
+    scheme).
 - **`diffusion`**: `hillslopeKa: 1.0` m²/yr on land, with `hillslopenl: 2.5`,
   the slope exponent of the non-critical non-linear creep law of Wang et al.
   (2024). `hillslopeKm: 2.0` m²/yr, `nonlinKm: 120` m²/yr and
@@ -109,7 +115,7 @@ set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-river-soil.yml` | 228,573 | 20 | 1.0 min | 2.11 s |
+| `input-river-soil.yml` | 228,573 | 20 | 0.6 min | 0.99 s |
 
 
 ## Building your own experiment
@@ -126,9 +132,10 @@ set-up and outputs included:
   weathered regolith in the soil layer and puts the deposits in the
   stratigraphy; it needs a stratigraphic interval (`strat`) in the `time`
   block.
-- *Solver*: if the Newton solve does not converge on a step, goSPL retries it
-  with the former SNES solvers (`qn`, then `ngmres`); `solver: 'ngmres'` or
-  `'qn'` selects them directly. Do not loosen `rtol` to fix a slow solve:
+- *Solver*: if the Newton solve does not converge on a step, goSPL redoes the
+  step in 2, then 4, 8 and 16 sub-steps, and tries the former SNES solvers
+  (`ngmres`, then `qn`) over the full step only as a last resort;
+  `solver: 'ngmres'` or `'qn'` selects them directly. Do not loosen `rtol` to fix a slow solve:
   tolerances of 1e-4 can leave single under-resolved nodes that show as
   elevation spikes.
 
