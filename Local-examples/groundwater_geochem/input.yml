@@ -26,8 +26,6 @@ spl:
 
 soil:
     soilK: 8.e-6
-    solver: 'ngmres'          # robust non-linear soil solver (qn default can stall
-    pcType: 'hypre'           #   on the armored, spatially-variable K here)
     rtol: 1.e-5
     atol: 1.e-5
     maxProd: 50.e-6           # maximum soil production rate (m/yr)

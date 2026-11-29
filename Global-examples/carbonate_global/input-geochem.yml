@@ -41,8 +41,6 @@ diffusion:
 soil:
     mode: 'regolith'
     soilK: 1.6e-6
-    solver: 'ngmres'
-    pcType: 'hypre'
     rtol: 1.e-5
     atol: 1.e-5
     maxProd: 30.e-6

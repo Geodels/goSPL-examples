@@ -44,8 +44,6 @@ diffusion:
 soil:
     mode: 'regolith'
     soilK: 8.e-6
-    solver: 'ngmres'          # robust soil solver (qn default stalls on the armored K)
-    pcType: 'hypre'
     rtol: 1.e-5
     atol: 1.e-5
     maxProd: 30.e-6           # max regolith production (m/yr)

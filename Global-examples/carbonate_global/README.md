@@ -29,7 +29,7 @@ set-up and outputs included:
 |---|---:|---:|---:|---:|
 | `input-carb.yml` | 473,582 | 20 | 4.2 min | 11.24 s |
 | `input-ccd_shallow.yml` | 473,582 | 20 | 4.2 min | 11.19 s |
-| `input-geochem.yml` | 473,582 | 20 | 7.2 min | 19.66 s |
+| `input-geochem.yml` | 473,582 | 20 | 7.0 min | 19.06 s |
 | `input-waves.yml` | 473,582 | 20 | 4.6 min | 12.35 s |
 
 

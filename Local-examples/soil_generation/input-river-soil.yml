@@ -20,8 +20,7 @@ spl:
 
 soil:
     soilK: 8.e-6              # soil erodibility coefficient
-    solver: 'ngmres'          # soil solver
-    pcType: 'hypre'           # soil preconditionner
+    solver: 'newton'          # soil solver (the default; 'ngmres' or 'qn' for the former SNES)
     rtol: 1.e-5               # relative convergence tolerance
     atol: 1.e-5               # absolute convergence tolerance
     maxProd: 50.e-6           # maximum soil production rate (m/yr)

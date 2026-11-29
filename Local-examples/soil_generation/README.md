@@ -58,10 +58,10 @@ The numbers below are read from the 250 m grids of `results/` (written by
     where production falls to this fraction of `maxProd`, which also sets the
     maximum soil thickness, `-ln(bedrockConv) x depthProd` = 18.4 m.
   - `uniform: 0.5` m: initial soil thickness everywhere.
-  - `solver: 'ngmres'`, `pcType: 'hypre'`, `rtol: 1.e-5`, `atol: 1.e-5`: the
-    non-linear solver of the soil-aware erosion (`ngmres` with the BoomerAMG
-    preconditioner is goSPL's default; the tolerances are looser than the
-    default of 1e-6).
+  - `solver: 'newton'`, `rtol: 1.e-5`, `atol: 1.e-5`: the non-linear solver
+    of the soil-aware erosion, Newton's method with the analytic Jacobian
+    (goSPL's default since November 2026; it converges in 4 to 5 iterations
+    a step here); the tolerances are looser than the default of 1e-6.
   - `mode` is not set, so it is `lumped`: the soil layer holds both the soil
     produced by weathering and the deposited sediment.
 - **`diffusion`**: `hillslopeKa: 1.0` m²/yr on land, with `hillslopenl: 2.5`,
@@ -109,7 +109,7 @@ set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-river-soil.yml` | 228,573 | 20 | 1.1 min | 2.37 s |
+| `input-river-soil.yml` | 228,573 | 20 | 1.0 min | 2.11 s |
 
 
 ## Building your own experiment
@@ -126,10 +126,11 @@ set-up and outputs included:
   weathered regolith in the soil layer and puts the deposits in the
   stratigraphy; it needs a stratigraphic interval (`strat`) in the `time`
   block.
-- *Solver*: the soil solve is usually the most expensive part of the run. If
-  it struggles, try another `pcType` (`gamg`, `bjacobi`, `asm`) or `solver:
-  'qn'` rather than loosening `rtol`: tolerances of 1e-4 can leave single
-  under-resolved nodes that show as elevation spikes.
+- *Solver*: if the Newton solve does not converge on a step, goSPL retries it
+  with the former SNES solvers (`qn`, then `ngmres`); `solver: 'ngmres'` or
+  `'qn'` selects them directly. Do not loosen `rtol` to fix a slow solve:
+  tolerances of 1e-4 can leave single under-resolved nodes that show as
+  elevation spikes.
 
 ## References
 
