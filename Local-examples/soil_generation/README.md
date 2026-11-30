@@ -15,19 +15,19 @@ The numbers below are read from the 250 m grids of `results/` (written by
 
 - **A soil cover that adjusts to the relief**: the soil starts at 0.5 m
   everywhere. After 10 kyr its median thickness is 0.27 m, with 5 % of the
-  grid below 1 mm and 5 % above 1.37 m; at 100 kyr the median is 0.26 m and
-  the 95th percentile 1.43 m. About 5 % of the grid is bare (less than 1 cm of
+  grid below 1 mm and 5 % above 1.64 m; at 100 kyr the median is 0.27 m and
+  the 95th percentile 1.55 m. About 6 % of the grid is bare (less than 1 cm of
   soil) at 100 kyr, where erosion removes it faster than it is
   produced.
 - **A maximum soil thickness**: soil production stops at the depth where it
   has decayed to `bedrockConv` of its maximum, here `-ln(1e-8) x 1 m = 18.4 m`.
   A few cells (0.04 % of the grid at 100 kyr) reach that cap.
 - **Erosion and deposition**: at 100 kyr the cumulative erosion reaches 285 m
-  and the deposits 105 m; the mean change is 21.8 m of
+  and the deposits 105 m; the mean change is 21.6 m of
   erosion.
 - **Flexural rebound**: the flexural deflection (`flexIso`, positive up) is
   4 to 43 m at 100 kyr; the lowest point of the landscape rises from 273 to
-  287 m.
+  288 m.
 - **Soil along a river**: `view_Results.ipynb` extracts the river network and
   long profile of one basin (basin 1177, picked at x = 420 km,
   y = 4,600 km), and `make_ex_soil.py` plots the soil thickness along its main
@@ -115,7 +115,7 @@ set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-river-soil.yml` | 228,573 | 20 | 0.6 min | 0.99 s |
+| `input-river-soil.yml` | 228,573 | 20 | 0.6 min | 1.10 s |
 
 
 ## Building your own experiment

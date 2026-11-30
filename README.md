@@ -239,7 +239,7 @@ example's README gives the time of each of its inputs. All 63 inputs take about
 |---|---:|---:|---:|---:|
 | [`carbonate_global`](Global-examples/carbonate_global) | 4 | 473,582 | 4.2 to 6.7 min | 19.7 min |
 | [`continental_flux`](Global-examples/continental_flux) | 1 | 473,582 | 1.5 min | 1.5 min |
-| [`continental_geochem`](Global-examples/continental_geochem) | 1 | 473,582 | 4.7 min | 4.7 min |
+| [`continental_geochem`](Global-examples/continental_geochem) | 1 | 473,582 | 4.6 min | 4.6 min |
 | [`erodep_1My`](Global-examples/erodep_1My) | 1 | 370,830 | 1.5 min | 1.5 min |
 | [`gravity_currents_global`](Global-examples/gravity_currents_global) | 3 | 370,830 | 1.7 to 1.9 min | 5.5 min |
 | [`plate_mvt`](Global-examples/plate_mvt) | 1 | 658,605 | 1.2 min | 1.2 min |
@@ -251,7 +251,7 @@ example's README gives the time of each of its inputs. All 63 inputs take about
 | [`flow_direction`](Local-examples/flow_direction) | 3 | 288,467 | 0.8 to 1.5 min | 3.6 min |
 | [`glacial_erosion`](Local-examples/glacial_erosion) | 1 | 228,573 | 0.5 min | 0.5 min |
 | [`gravity_currents`](Local-examples/gravity_currents) | 3 | 52,805 | 0.7 to 0.8 min | 2.4 min |
-| [`groundwater_geochem`](Local-examples/groundwater_geochem) | 1 | 228,573 | 1.6 min | 1.6 min |
+| [`groundwater_geochem`](Local-examples/groundwater_geochem) | 1 | 228,573 | 1.7 min | 1.7 min |
 | [`hillslope_channels`](Local-examples/hillslope_channels) | 6 | 10,201 to 160,801 | 0.2 to 0.9 min | 3.0 min |
 | [`implicit_timestepping`](Local-examples/implicit_timestepping) | 4 | 290,007 | 0.3 to 0.6 min | 1.6 min |
 | [`mixed_carbonate_clastic`](Local-examples/mixed_carbonate_clastic) | 7 | 47,672 | 1.3 to 2.8 min | 15.5 min |
