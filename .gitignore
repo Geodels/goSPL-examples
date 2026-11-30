@@ -105,3 +105,7 @@ Global-examples/carbonate_global/log_*.txt
 Global-examples/carbonate_global/summary_*.jsonl
 Global-examples/carbonate_global/data/carb_maps.npz
 Global-examples/carbonate_global/results/
+
+# provenance_through_time: generated maps and results
+Global-examples/provenance_through_time/geology
+Global-examples/provenance_through_time/prov
