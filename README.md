@@ -227,14 +227,15 @@ Mesh-building helpers shared across examples live in [`shared_scripts/umeshFcts.
 | [`dual_lithology`](Local-examples/dual_lithology) | Dual-lithology (coarse/fine) erosion–deposition with sediment-provenance tracking — attributes deposited sediment back to its source region. |
 | [`groundwater_geochem`](Local-examples/groundwater_geochem) | Water table + capillary-fringe duricrust (erodibility armoring) + conservative solute geochemistry (two tracers: dissolution → transport → precipitation → river/ocean export). |
 | [`ferricrete_inversion`](Local-examples/ferricrete_inversion) | Two-stage tropical laterite relief inversion: a broad iron ferricrete cuirasse blankets a wet plain (water table + capillary-fringe duricrust, *relative accumulation*), then base-level fall dissects it and the armoured divides are left standing as ferricrete-capped mesas (relief grows ~50 → ~570 m). |
+| [`volcanic_field`](Local-examples/volcanic_field) | Volcanic units from a polygon file and a table emplaced during a run: as an uplift rate (`upsub`, no flexural load) against `volcanic` events that load the plate (67 m more subsidence under a 300 m basalt plateau at 1 Myr), then recorded as their own lithologies with their own in-place erodibility, provenance classes traced into the basin, and weathering chemistry (the basalt releases magnesium). Needs goSPL `feat/gravity-carbonates-karst`. |
 | [`valley_ferricrete`](Local-examples/valley_ferricrete) | Absolute-accumulation valley ferricrete: the `discharge_gate` confines the crust to groundwater discharge zones (valley floors, footslopes) so it tracks the drainage network instead of blanketing the plain, while the un-precipitated dissolved iron is exported down the rivers — the lateral-accumulation counterpart to `ferricrete_inversion`. |
 
 ### Run times
 
 Every input run on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this
 branch (November 2026), one run at a time, set-up and outputs included. Each
-example's README gives the time of each of its inputs. All 63 inputs take about
-102 minutes.
+example's README gives the time of each of its inputs. All 66 inputs take about
+107 minutes.
 
 | Example | Inputs | Nodes | Per input | All inputs |
 |---|---:|---:|---:|---:|
@@ -259,6 +260,7 @@ example's README gives the time of each of its inputs. All 63 inputs take about
 | [`soil_generation`](Local-examples/soil_generation) | 1 | 228,573 | 0.6 min | 0.6 min |
 | [`stratigraphic_record`](Local-examples/stratigraphic_record) | 3 | 47,672 | 0.5 to 0.7 min | 1.8 min |
 | [`valley_ferricrete`](Local-examples/valley_ferricrete) | 1 | 32,761 | 3.0 min | 3.0 min |
+| [`volcanic_field`](Local-examples/volcanic_field) | 3 | 30,351 | 1.0 to 3.3 min | 5.3 min |
 
 ## Running via GitHub Codespaces
 

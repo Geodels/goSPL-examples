@@ -109,3 +109,7 @@ Global-examples/carbonate_global/results/
 # provenance_through_time: generated maps and results
 Global-examples/provenance_through_time/geology
 Global-examples/provenance_through_time/prov
+
+# volcanic_field: run outputs (the inputs in data/ are kept, for the smoke test)
+Local-examples/volcanic_field/sim_*
+Local-examples/volcanic_field/log_*.txt

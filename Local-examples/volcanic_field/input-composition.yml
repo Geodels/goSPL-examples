@@ -1,0 +1,91 @@
+name: volcanic field on a continental margin (composition)
+
+domain:
+    npdata: ['data/gospl_mesh','v','c','z']   # mesh [path, vertices, cells, elevation]
+    flowdir: 5    # multiple flow directions (up to 5 receivers)
+    bc: 'wowf'    # N wall, E open (the sea), S wall, W fixed
+    seadepo: True
+
+time:
+    start: 0.
+    end: 1.e6
+    tout: 5.e4
+    dt: 5.e3
+    strat: 1.e4   # a stratigraphic layer every 10 kyr
+
+spl:
+    K: 4.e-6      # erodibility (m^(1-2m)/yr)
+    d: 0.
+    m: 0.5
+
+diffusion:
+    hillslopeKa: 0.1   # land (m2/yr)
+    hillslopeKm: 1.0   # sea (m2/yr)
+    nonlinKm: 300.     # fresh marine sediment (m2/yr)
+    clinSlp: 5.e-4
+
+flexure:
+    method: 'fem'
+    thick: 15.e3       # elastic thickness (m)
+    rhoc: 2500.        # density of eroded and deposited material (kg/m3)
+    rhoa: 3300.        # mantle (kg/m3)
+    young: 65e9
+    nu: 0.25
+
+sea:
+    position: 0.
+
+climate:
+  - start: 0.
+    uniform: 1.        # rainfall (m/yr)
+
+strata:
+    dual: True
+    coarse: {phi0: 0.49, z0: 3700.}
+    fine:   {phi0: 0.63, z0: 1960.}
+    bedrock_coarse_frac: 0.6
+    lithologies:
+      # lava: no porosity (does not compact); its sediment erodes like sand
+      - {name: basalt, size: coarse, phi0: 0.0, z0: 1000., k_factor: 1.0,
+         diff_factor: 1.0, bedrock_frac: 0.0}
+      # scoria and ash: porous, fine, easily eroded and spread
+      - {name: scoria, size: fine, phi0: 0.4, z0: 1500., k_factor: 2.0,
+         diff_factor: 2.0, bedrock_frac: 0.0}
+
+provenance:
+    classes: 3         # 0: basement, 1: plateau basalt, 2: scoria cone
+    uniform: 0
+
+groundwater:
+    Ksat: 3.65e4       # hydraulic conductivity (m/yr)
+    specific_yield: 0.1
+    aquifer_base: 100.
+    infiltration: 0.3
+    geochem:
+        river_load: True                   # route the dissolved load to the sea
+        weatherability_from: surface_class # chemistry of the rock at the surface
+        species:
+          # what each rock class releases when it weathers (relative rates)
+          - {name: silica,    weatherability_by_class: [0.4, 1.0, 1.5]}
+          - {name: magnesium, weatherability_by_class: [0.05, 1.0, 0.6]}
+
+tectonics:
+  - start: 200000.   # plateau_basalt
+    end: 300000.
+    volcanic: ['data/volc_plateau_basalt','th']   # thickness (m) emplaced over the event
+    volcanic_density: 2900.
+    volcanic_lithology: basalt
+    volcanic_K: 0.3          # erodibility multiplier of the rock in place
+    volcanic_class: 1
+    volcanic_pool: [0.5, 0.15]   # weatherable silica, magnesium per m3 of rock
+  - start: 500000.   # scoria_cone
+    end: 520000.
+    volcanic: ['data/volc_scoria_cone','th']   # thickness (m) emplaced over the event
+    volcanic_density: 2600.
+    volcanic_lithology: scoria
+    volcanic_K: 1.0          # erodibility multiplier of the rock in place
+    volcanic_class: 2
+    volcanic_pool: [0.5, 0.1]   # weatherable silica, magnesium per m3 of rock
+
+output:
+    dir: 'sim_composition'

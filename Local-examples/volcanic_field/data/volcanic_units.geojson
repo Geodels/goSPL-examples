@@ -1,0 +1,16 @@
+{
+ "type": "FeatureCollection",
+ "name": "volcanic_units",
+ "crs_note": "model coordinates in metres (the goSPL mesh frame)",
+ "features": [
+  {"type": "Feature", "properties": {"unit": "plateau_basalt"},
+   "geometry": {"type": "Polygon", "coordinates": [[
+     [22000, 52000], [30000, 38000], [46000, 33000], [62000, 36000], [74000, 44000],
+     [78000, 58000], [71000, 72000], [56000, 80000], [40000, 79000], [27000, 68000],
+     [22000, 52000]]]}},
+  {"type": "Feature", "properties": {"unit": "scoria_cone"},
+   "geometry": {"type": "Polygon", "coordinates": [[
+     [84000, 70000], [88000, 63100], [96000, 63100], [100000, 70000], [96000, 76900],
+     [88000, 76900], [84000, 70000]]]}}
+ ]
+}

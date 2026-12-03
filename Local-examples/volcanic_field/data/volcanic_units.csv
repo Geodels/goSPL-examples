@@ -1,0 +1,3 @@
+unit,thickness_m,start_yr,end_yr,density_kg_m3,taper_m
+plateau_basalt,300,200000,300000,2900,4000
+scoria_cone,600,500000,520000,2600,8000
