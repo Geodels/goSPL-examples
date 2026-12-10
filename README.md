@@ -251,7 +251,7 @@ example's README gives the time of each of its inputs. All 67 inputs take about
 | [`escarpment_retreat`](Local-examples/escarpment_retreat) | 2 | 104,449 | 0.9 to 1.4 min | 2.2 min |
 | [`ferricrete_inversion`](Local-examples/ferricrete_inversion) | 1 | 32,761 | 3.3 min | 3.3 min |
 | [`flow_direction`](Local-examples/flow_direction) | 3 | 288,467 | 0.8 to 1.5 min | 3.5 min |
-| [`glacial_erosion`](Local-examples/glacial_erosion) | 1 | 228,573 | 0.5 min | 0.5 min |
+| [`glacial_erosion`](Local-examples/glacial_erosion) | 1 | 228,573 | 0.3 min | 0.3 min |
 | [`gravity_currents`](Local-examples/gravity_currents) | 3 | 52,805 | 0.7 to 0.8 min | 2.3 min |
 | [`groundwater_geochem`](Local-examples/groundwater_geochem) | 1 | 228,573 | 1.7 min | 1.7 min |
 | [`hillslope_channels`](Local-examples/hillslope_channels) | 6 | 10,201 to 160,801 | 0.2 to 0.9 min | 3.0 min |

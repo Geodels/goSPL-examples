@@ -16,8 +16,8 @@ goSPL's long time steps.
 
 - **Glaciers above the ELA**: ice accumulates on the cells above 1500 m and
   is routed down the valleys, no lower than the 1200 m terminus. After
-  100 kyr the thickest ice is 114 m.
-- **Sliding drives the erosion**: the basal sliding velocity reaches 82 m/yr
+  100 kyr the thickest ice is 113 m.
+- **Sliding drives the erosion**: the basal sliding velocity reaches 68 m/yr
   under the thickest, steepest ice, and the vertical abrasion rate follows it
   (`E_g = Kg * u_b`).
 - **Valleys widen towards a U-shape**: with the lateral erosion coefficient
@@ -116,7 +116,7 @@ set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-glacier.yml` | 228,573 | 20 | 0.5 min | 0.82 s |
+| `input-glacier.yml` | 228,573 | 20 | 0.3 min | 0.84 s |
 
 
 ## Building your own experiment
