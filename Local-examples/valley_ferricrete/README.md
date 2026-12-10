@@ -18,12 +18,12 @@ mpirun -np 8 gospl -i input.yml -v
 
 Output goes to `sim_valley_ferricrete/`.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input.yml` | 32,761 | 750 | 3.0 min | 0.20 s |
+| `input.yml` | 32,761 | 750 | 3.1 min | 0.24 s |
 
 
 ## Two styles of ferricrete

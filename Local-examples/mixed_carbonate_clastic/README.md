@@ -11,14 +11,14 @@ gravity currents (`gravity:`). It needs the `feat/gravity-carbonates-karst` bran
 - **Carbonates where the water is clear**: two wet catchments feed two large
   deltas. The factories stop where river sediment accumulates (`sedrate`)
   and in turbid water (`turbidity`, the river mud in transit): the delta
-  corridors stay free of carbonate (15 % of the delta deposits), the
+  corridors stay almost free of carbonate (3 % of the delta deposits), the
   carbonate grows on the shallow flanks of the delta lobes and on the coast
-  between the deltas (31 % of its deposits).
+  between the deltas (12 % of its deposits).
 - **Why turbidity, not only deposition**: on this margin the river load
   crosses the shallow carbonate belt without settling, so the `sedrate`
   control alone cannot tell the deltas from the coast between them
-  (production over the deltas / between: 1.11); with the `turbidity`
-  control, 0.69.
+  (production over the deltas / between: 1.10); with the `turbidity`
+  control, 0.67.
 - **Reciprocal sedimentation**: the production follows the sea level. During
   the fall the rivers build clastic clinoforms and the production almost
   stops; during the rise carbonate covers the flooded shelf again.
@@ -27,6 +27,14 @@ gravity currents (`gravity:`). It needs the `feat/gravity-carbonates-karst` bran
 - **Gravity currents**: part of the river load runs down the slope and builds
   a siliciclastic sheet on the basin floor; with less mud on the shelf the
   factories produce more.
+- **Where the carbonate mud settles** (`input-carried.yml`): by default the
+  marine fine fraction follows the water depth over the whole domain, so mud
+  produced on the shallow shelf is partly placed in the deep basin. With
+  `strata: fine_fraction: carried` the fine share of each deposit comes from
+  the lithologies carried to that cell: 79 % of the carbonate mud stays on
+  the shelf (within 150 km) against 63 %, and the basin floor (beyond
+  175 km) holds 0.05 m of it against 0.13 m. The rule applies to the river mud too: the
+  foresets are sandier and the river mud is laid further down the slope. Needs goSPL `37e5e2f` or later.
 - **Platform-scale carbonates**: at ~700 m cells a reef is narrower than a
   cell, so `reef` is the framework share of a cell's carbonate (a margin
   facies). For resolved reefs and terraces see the `carbonate_terraces` and
@@ -43,6 +51,7 @@ gravity currents (`gravity:`). It needs the `feat/gravity-carbonates-karst` bran
 | `input-wavecontrol.yml` | yes | `sedrate` + `turbidity` | yes | no | no | wave control alone |
 | `input-waves.yml` | yes | `sedrate` + `turbidity` | yes | yes (rubble: carb_sand) | no | waves and erosion |
 | `input-gravity.yml` | yes | `sedrate` + `turbidity` | no | no | yes | gravity currents |
+| `input-carried.yml` | yes | `sedrate` + `turbidity` | no | no | no | marine fine fraction from the carried lithologies |
 
 Every input file is generated from one commented template by
 `scripts/make_inputs.py`; its header says what the run tests and how it
@@ -50,12 +59,13 @@ differs from the reference.
 
 | Run | Carbonate produced (km3): framework + loose | Carbonate share of the deposits: deltas / between | Production over the deltas / between |
 |---|---|---|---|
-| nocontrol | 162 + 455 | 0.39 / 0.50 | 1.01 |
-| sedrate | 133 + 349 | 0.32 / 0.43 | 1.11 |
-| mixed | 57 + 154 | 0.15 / 0.31 | 0.69 |
-| wavecontrol | 39 + 147 | 0.13 / 0.30 | 0.78 |
-| waves | 40 + 154 | 0.15 / 0.30 | 0.51 |
-| gravity | 78 + 213 | 0.22 / 0.29 | 0.80 |
+| nocontrol | 163 + 457 | 0.36 / 0.53 | 1.06 |
+| sedrate | 138 + 359 | 0.32 / 0.47 | 1.10 |
+| mixed | 17 + 66 | 0.03 / 0.12 | 0.67 |
+| wavecontrol | 16 + 66 | 0.03 / 0.10 | 0.51 |
+| waves | 20 + 78 | 0.04 / 0.11 | 0.30 |
+| gravity | 37 + 121 | 0.07 / 0.31 | 0.39 |
+| carried | 19 + 73 | 0.03 / 0.13 | 0.53 |
 
 ## The set-up, block by block (`input-mixed.yml`)
 
@@ -156,8 +166,8 @@ carbonate:
 ## Running it
 
 ```bash
-python scripts/make_inputs.py   # rain map and the seven input files
-./run_all.sh                    # the seven runs (6 MPI ranks each; 1-3 min per run on 4 ranks)
+python scripts/make_inputs.py   # rain map and the eight input files
+./run_all.sh                    # the eight runs (6 MPI ranks each; 1-3 min per run on 4 ranks)
 ```
 
 Then open `view_Results.ipynb`: the forcing, maps (elevation, carbonate
@@ -166,18 +176,19 @@ sections across a delta and between the deltas coloured by lithology (river
 sand yellow, river mud grey, carbonate sand light blue, carbonate mud dark
 blue, reef pink) and the carbonate budgets.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-clastic.yml` | 47,672 | 100 | 1.3 min | 0.53 s |
-| `input-gravity.yml` | 47,672 | 100 | 2.8 min | 1.14 s |
-| `input-mixed.yml` | 47,672 | 100 | 2.3 min | 0.96 s |
-| `input-nocontrol.yml` | 47,672 | 100 | 2.1 min | 0.86 s |
-| `input-sedrate.yml` | 47,672 | 100 | 2.1 min | 0.90 s |
-| `input-wavecontrol.yml` | 47,672 | 100 | 2.3 min | 0.98 s |
-| `input-waves.yml` | 47,672 | 100 | 2.5 min | 1.07 s |
+| `input-clastic.yml` | 47,672 | 100 | 1.3 min | 0.66 s |
+| `input-gravity.yml` | 47,672 | 100 | 3.0 min | 1.64 s |
+| `input-mixed.yml` | 47,672 | 100 | 2.6 min | 1.41 s |
+| `input-nocontrol.yml` | 47,672 | 100 | 2.3 min | 1.22 s |
+| `input-sedrate.yml` | 47,672 | 100 | 2.3 min | 1.21 s |
+| `input-wavecontrol.yml` | 47,672 | 100 | 2.6 min | 1.42 s |
+| `input-waves.yml` | 47,672 | 100 | 2.8 min | 1.53 s |
+| `input-carried.yml` | 47,672 | 100 | 2.6 min | 1.41 s |
 
 
 ## A 3-D view of the stratigraphy in ParaView

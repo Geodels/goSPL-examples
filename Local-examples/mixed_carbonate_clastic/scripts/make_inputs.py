@@ -90,7 +90,7 @@ strata:
     bedrock_coarse_frac: 0.6
     fine_diff_factor: 2.0
     pitInletBias: {{coarse: 0.5, fine: 0.0}}
-{carbonate}{waves}{coast}{gravity}
+{finefrac}{carbonate}{waves}{coast}{gravity}
 output:
     dir: 'sim_{name}'
 """
@@ -228,7 +228,20 @@ RUNS = {
                 "Gravity currents carry part of the river load down the slope "
                 "to the basin floor.",
                 "a `gravity` block."),
+    "carried": (True, True, False, False, "carried marine fine fraction",
+                "Mixed margin with the marine fine fraction set by where each "
+                "fine lithology was carried (strata: fine_fraction: carried), "
+                "not by the water depth alone: the lime mud stays near the "
+                "carbonate belt.",
+                "strata: fine_fraction: carried, depth_bias {carb_mud: 0.2}."),
 }
+
+# goSPL 37e5e2f or later (strata: fine_fraction, docs tech_guide/carb.rst)
+FINEFRAC = ("    # marine fine fraction from where each fine lithology was carried:\n"
+            "    # the lime mud stays near the carbonate belt instead of following\n"
+            "    # the water depth alone into the basin\n"
+            "    fine_fraction: carried\n"
+            "    depth_bias: {carb_mud: 0.2}\n")
 
 
 def add_rain():
@@ -253,6 +266,7 @@ def write_inputs():
                 turb=TURB if turb else "",
                 wave_euph=WAVE_EUPH if waves else "")
         txt = TEMPLATE.format(title=title, purpose=purpose, diff=diff, name=name,
+                              finefrac=FINEFRAC if name == "carried" else "",
                               carbonate=carbonate, waves=WAVES if waves else "",
                               coast=COAST if waves is True else "",
                               gravity=GRAVITY if grav else "")

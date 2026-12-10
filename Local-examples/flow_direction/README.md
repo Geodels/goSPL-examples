@@ -105,13 +105,13 @@ over the whole domain and in the 20 x 20 km window. It reads
 `results/sfd2.nc`, `results/2ngb2.nc` and `results/mfd2.nc`, so run the
 notebook first.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-2ngb.yml` | 288,467 | 100 | 1.2 min | 0.65 s |
-| `input-mfd.yml` | 288,467 | 100 | 1.5 min | 0.70 s |
+| `input-2ngb.yml` | 288,467 | 100 | 1.2 min | 0.60 s |
+| `input-mfd.yml` | 288,467 | 100 | 1.5 min | 0.74 s |
 | `input-sfd.yml` | 288,467 | 100 | 0.8 min | 0.34 s |
 
 

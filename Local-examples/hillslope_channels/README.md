@@ -103,17 +103,17 @@ elevation of the block through time, and the final elevation of the two 50 m
 runs with the channel cells (`FA >= channelQ`) outlined. The measuring
 functions are in `scripts/channels.py`.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
 | `input-100.yml` | 40,401 | 600 | 0.4 min | 0.02 s |
-| `input-100_chan.yml` | 40,401 | 600 | 0.4 min | 0.02 s |
+| `input-100_chan.yml` | 40,401 | 600 | 0.4 min | 0.01 s |
 | `input-200.yml` | 10,201 | 600 | 0.2 min | 0.01 s |
 | `input-200_chan.yml` | 10,201 | 600 | 0.2 min | 0.01 s |
 | `input-50.yml` | 160,801 | 600 | 0.9 min | 0.07 s |
-| `input-50_chan.yml` | 160,801 | 600 | 0.9 min | 0.06 s |
+| `input-50_chan.yml` | 160,801 | 600 | 0.8 min | 0.06 s |
 
 
 ## Building your own experiment

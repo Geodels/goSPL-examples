@@ -23,12 +23,12 @@ mpirun -np 8 gospl -i input.yml -v     # global runs want MPI
 
 Output goes to `silico_geochem/`.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input.yml` | 473,582 | 20 | 4.6 min | 12.68 s |
+| `input.yml` | 473,582 | 20 | 4.7 min | 13.30 s |
 
 
 ## What it illustrates

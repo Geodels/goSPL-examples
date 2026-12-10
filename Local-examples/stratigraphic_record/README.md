@@ -145,14 +145,14 @@ The last one writes the whole pile as a 3-D volume for ParaView
 diagram, the sea-level curve, and wells from the `dual_lithology` example
 (it reads `../dual_lithology/strati_dual`, so run that example first).
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
 | `input-advect.yml` | 47,672 | 50 | 0.5 min | 0.42 s |
-| `input-strati.yml` | 47,672 | 50 | 0.6 min | 0.41 s |
-| `input-stratiG.yml` | 47,672 | 50 | 0.7 min | 0.47 s |
+| `input-strati.yml` | 47,672 | 50 | 0.6 min | 0.51 s |
+| `input-stratiG.yml` | 47,672 | 50 | 0.7 min | 0.57 s |
 
 
 ## Building your own experiment

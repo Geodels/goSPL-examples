@@ -29,14 +29,14 @@ sea level, flexure) with and without gravity currents. It needs the
   bottomsets are all lower-slope facies (deposited in more than 75 m of
   water).
 - **A closed budget**: over the 250 kyr of `input-gravity.yml` the currents
-  are supplied 150 km³, deposit 128 km³ and export 22 km³ through the open
+  are supplied 150 km³, deposit 129 km³ and export 20 km³ through the open
   edges (sums of the per-step records in `summary_gravity.jsonl`); the
   notebook plots the closure of the budget at every step, to the solver
   tolerance.
 - **Slope failure**: in `input-failure.yml`, failures start after about
   130 kyr, when the falling sea level has steepened the foresets, and grow to
   about 1 km³ per step, a quarter of the river supply to the currents
-  (10.8 km³ over the run in `summary_failure.jsonl`). They concentrate in a
+  (11.0 km³ over the run in `summary_failure.jsonl`). They concentrate in a
   few scars on the foresets; the material reappears in the bottomsets. At this
   scale the differences are small: a few metres removed from a pile about
   300 m thick.
@@ -134,14 +134,14 @@ y = 30, 55 and 80 km coloured by fine fraction and by depositional facies
 sections through the scars at y = 5, 58 and 88 km). The plotting functions
 are in `scripts/gravity.py`.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-failure.yml` | 52,805 | 50 | 0.8 min | 0.58 s |
-| `input-gravity.yml` | 52,805 | 50 | 0.8 min | 0.57 s |
-| `input-nogravity.yml` | 52,805 | 50 | 0.7 min | 0.49 s |
+| `input-failure.yml` | 52,805 | 50 | 0.8 min | 0.74 s |
+| `input-gravity.yml` | 52,805 | 50 | 0.8 min | 0.73 s |
+| `input-nogravity.yml` | 52,805 | 50 | 0.7 min | 0.63 s |
 
 
 ## Building your own experiment

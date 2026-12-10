@@ -37,12 +37,12 @@ mpirun -np 4 gospl -i input.yml  # parallel
 
 Output goes to `sim_gw_geochem/` (`h5/` + `xmf/` + the `.xdmf` time series).
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input.yml` | 228,573 | 20 | 1.7 min | 4.07 s |
+| `input.yml` | 228,573 | 20 | 1.7 min | 4.29 s |
 
 
 ## Inspect

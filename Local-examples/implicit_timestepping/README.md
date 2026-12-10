@@ -98,15 +98,15 @@ gospl-grid --h5dir sim_slope_500/h5 --mesh data/gospl_mesh.npz:v:c \
 `fig_ex_timestep.pdf` (and `.png`): the mean-elevation histories and the
 steady-state topographies at dt = 0.5 and 5 kyr.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-1.25k.yml` | 290,007 | 80 | 0.4 min | 0.09 s |
-| `input-2.5k.yml` | 290,007 | 40 | 0.3 min | 0.09 s |
-| `input-500.yml` | 290,007 | 200 | 0.6 min | 0.08 s |
-| `input-5k.yml` | 290,007 | 20 | 0.3 min | 0.10 s |
+| `input-1.25k.yml` | 290,007 | 80 | 0.4 min | 0.13 s |
+| `input-2.5k.yml` | 290,007 | 40 | 0.3 min | 0.17 s |
+| `input-500.yml` | 290,007 | 200 | 0.6 min | 0.10 s |
+| `input-5k.yml` | 290,007 | 20 | 0.3 min | 0.19 s |
 
 
 ## Building your own experiment

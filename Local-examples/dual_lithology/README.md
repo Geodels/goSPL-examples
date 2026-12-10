@@ -147,13 +147,13 @@ mpirun -np 4 gospl-strata-volume --h5dir strati_provenance/h5 --outdir outprov -
 
 The last two write the stratigraphic pile as a 3-D volume for ParaView.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-dual.yml` | 52,805 | 50 | 0.7 min | 0.49 s |
-| `input-provenance.yml` | 52,805 | 50 | 0.9 min | 0.75 s |
+| `input-dual.yml` | 52,805 | 50 | 0.7 min | 0.63 s |
+| `input-provenance.yml` | 52,805 | 50 | 1.0 min | 0.93 s |
 
 
 ## Building your own experiment

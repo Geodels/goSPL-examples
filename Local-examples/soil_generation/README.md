@@ -110,12 +110,12 @@ deposition, soil thickness, the basins with the network of basin 1177, its
 long profile with the soil thickness along the main stem, and the soil
 thickness against elevation over the basin.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-river-soil.yml` | 228,573 | 20 | 0.6 min | 1.10 s |
+| `input-river-soil.yml` | 228,573 | 20 | 0.6 min | 1.25 s |
 
 
 ## Building your own experiment

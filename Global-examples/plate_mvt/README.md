@@ -121,12 +121,12 @@ next: follow a river mouth through time by its location. From a terminal,
 `gospl-catchment -i index.csv -o flowsed` does the outlet extraction, where
 `index.csv` lists one `surface*.nc` per time.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-global_plates.yml` | 658,605 | 20 | 1.2 min | 2.38 s |
+| `input-global_plates.yml` | 658,605 | 20 | 1.0 min | 2.13 s |
 
 
 ## Building your own experiment

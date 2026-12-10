@@ -14,14 +14,14 @@ model without them (`input-nogravity.yml`) and with them plus slope failure
    stratigraphic sections (fine fraction and depositional facies) across it, and
    the effect of slope failure.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-failure.yml` | 370,830 | 20 | 1.9 min | 4.15 s |
-| `input-gravity.yml` | 370,830 | 20 | 1.9 min | 4.14 s |
-| `input-nogravity.yml` | 370,830 | 20 | 1.7 min | 3.83 s |
+| `input-failure.yml` | 370,830 | 20 | 1.7 min | 5.14 s |
+| `input-gravity.yml` | 370,830 | 20 | 1.7 min | 5.17 s |
+| `input-nogravity.yml` | 370,830 | 20 | 1.6 min | 4.84 s |
 
 
 Needs a goSPL with the gravity-current module (the `environment.yml` of this branch

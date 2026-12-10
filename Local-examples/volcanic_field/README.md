@@ -32,11 +32,11 @@ The `volcanic` keys are on the goSPL branch `feat/gravity-carbonates-karst`
   `upsub` run the plate under the plateau rises by 241 m over the run, against
   174 m with the load: the eroded basalt unloads a plate it never loaded.
 - **Own erodibility**: the in-place basalt (`volcanic_K: 0.3`) keeps the
-  plateau at 585 m on average at 1 Myr, against 522 m when it erodes like the
-  basement; the scoria (`k_factor: 2`, porous) wears the cone down to 85 m,
+  plateau at 583 m on average at 1 Myr, against 522 m when it erodes like the
+  basement; the scoria (`k_factor: 2`, porous) wears the cone down to 83 m,
   against 168 m.
 - **Traced into the basin**: of the sediment deposited offshore,
-  243 km³ come from the plateau basalt and 36 km³ from the cone (2,274 km³
+  247 km³ come from the plateau basalt and 36 km³ from the cone (2,287 km³
   from the basement). The reworked basalt and scoria form distinct layers on
   the shelf, visible on a section coloured by provenance.
 - **Weathering chemistry**: the basalt releases magnesium, which the basement
@@ -129,9 +129,9 @@ included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-upsub.yml` | 30,351 | 200 | 59 s | 0.30 s |
-| `input-volcanic.yml` | 30,351 | 200 | 59 s | 0.30 s |
-| `input-composition.yml` | 30,351 | 200 | 3.3 min | 0.99 s |
+| `input-upsub.yml` | 30,351 | 200 | 1.0 min | 0.23 s |
+| `input-volcanic.yml` | 30,351 | 200 | 1.0 min | 0.23 s |
+| `input-composition.yml` | 30,351 | 200 | 3.5 min | 0.97 s |
 
 ## Results (`view_Results.ipynb`)
 

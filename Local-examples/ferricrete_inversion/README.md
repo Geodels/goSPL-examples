@@ -16,12 +16,12 @@ mpirun -np 8 gospl -i input.yml -v
 
 Output goes to `sim_ferricrete/`.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input.yml` | 32,761 | 750 | 3.3 min | 0.22 s |
+| `input.yml` | 32,761 | 750 | 3.3 min | 0.25 s |
 
 
 ## The two-stage story
@@ -44,7 +44,7 @@ set-up and outputs included:
 
 In the run the crust blankets the plain by the end of Stage 1, then Stage 2 strips it
 from the incising valleys and preserves it on the divides: the relief grows from a few
-tens of metres to **~570 m**, and the surviving ferricrete ends up firmly on the
+tens of metres to **~560 m**, and the surviving ferricrete ends up firmly on the
 **highest ground** (the crust–elevation correlation climbs to ~+0.7, with the capped
 mesas ~20 m thick standing over deeply stripped valleys).
 

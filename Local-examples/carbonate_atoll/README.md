@@ -32,11 +32,11 @@ dissolution (`karst:`), on the `feat/gravity-carbonates-karst` branch of goSPL.
 | Input | Waves | Refraction | Coastal erosion | Sea level | Result (600 kyr) |
 |---|---|---|---|---|---|
 | `input-nowaves.yml` | none | | | constant | flat platform at sea level, no lagoon |
-| `input-ring.yml` | 8 directions, equal | no | no | constant | reef rim all around, lagoon 18 m deep at the centre |
-| `input-east.yml` | east (trade winds) | no | no | constant | windward crescent reef, sand platform, leeward margin drowned (to -106 m) |
+| `input-ring.yml` | 8 directions, equal | no | no | constant | reef rim all around, lagoon 21 m deep at the centre |
+| `input-east.yml` | east (trade winds) | no | no | constant | windward crescent reef, sand platform, leeward margin drowned (to -104 m) |
 | `input-season.yml` | east 70 %, SSW 30 % | no | no | constant | rims facing both swells, interior kept up, north-west margin lagging |
 | `input-refraction.yml` | east | yes | no | constant | as `east` |
-| `input-erosion.yml` | east | no | yes (rubble) | constant | as `east`, the drowned lee half filled with sand (to -63 m) |
+| `input-erosion.yml` | east | no | yes (rubble) | constant | as `east`, the drowned lee half filled with sand (to -57 m) |
 | `input-sealevel.yml` | east | no | no | Spratt & Lisiecki | drowned atoll (highest point -67 m) |
 | `input-karst.yml` | east | no | no | Spratt & Lisiecki, karst | as `sealevel`, the platform dissolved by up to 30 m during the lowstands (highest point -72 m) |
 
@@ -122,19 +122,19 @@ south-north coloured by lithology (reef pink), and the karst run
 `gospl-strata-volume --h5dir sim_east/h5 --outdir sim_east/strata --field
 lithologies --tout 2.e4` (see the `mixed_carbonate_clastic` README).
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
 |---|---:|---:|---:|---:|
-| `input-east.yml` | 23,064 | 600 | 2.4 min | 0.21 s |
-| `input-erosion.yml` | 23,064 | 600 | 2.7 min | 0.23 s |
-| `input-karst.yml` | 23,064 | 600 | 2.4 min | 0.21 s |
-| `input-nowaves.yml` | 23,064 | 600 | 2.5 min | 0.21 s |
-| `input-refraction.yml` | 23,064 | 600 | 2.4 min | 0.22 s |
-| `input-ring.yml` | 23,064 | 600 | 2.7 min | 0.23 s |
-| `input-sealevel.yml` | 23,064 | 600 | 2.3 min | 0.20 s |
-| `input-season.yml` | 23,064 | 600 | 2.4 min | 0.21 s |
+| `input-east.yml` | 23,064 | 600 | 2.8 min | 0.26 s |
+| `input-erosion.yml` | 23,064 | 600 | 3.1 min | 0.29 s |
+| `input-karst.yml` | 23,064 | 600 | 2.9 min | 0.27 s |
+| `input-nowaves.yml` | 23,064 | 600 | 2.8 min | 0.26 s |
+| `input-refraction.yml` | 23,064 | 600 | 2.8 min | 0.27 s |
+| `input-ring.yml` | 23,064 | 600 | 3.1 min | 0.29 s |
+| `input-sealevel.yml` | 23,064 | 600 | 2.9 min | 0.27 s |
+| `input-season.yml` | 23,064 | 600 | 2.9 min | 0.27 s |
 
 
 ## Building your own experiment

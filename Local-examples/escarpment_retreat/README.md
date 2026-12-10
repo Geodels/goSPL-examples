@@ -113,7 +113,7 @@ cross-escarpment profiles with the track of the scarp face at 500 m, and the
 flexural deflection) from the existing outputs, and prints the retreat of the
 scarp face from 0 to 50 Myr. It does not run the model.
 
-**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (November 2026),
+**Run time** on 4 MPI ranks of a laptop (Apple M4 Max) with the goSPL of this branch (December 2026),
 set-up and outputs included:
 
 | Input | Nodes | Steps | Run time | Time per step |
